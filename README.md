@@ -81,7 +81,7 @@ More diagrams: [architecture](diagrams/architecture.md), [network](diagrams/netw
 **Planned**
 - [ ] Deploy RAG chatbot (FastAPI + Ollama) on k3s
 - [ ] Simulate GPU scheduling on k3s with the Run:ai fake GPU operator — fake nvidia-smi, GPU-requesting pods scheduled onto 'GPU' nodes, GPU metrics in Grafana (simulated, no real GPU)
-- [ ] Attack + harden it (prompt injection, kube pentest, RBAC, network policies)
+- [ ] Attack + harden the chatbot (prompt injection, kube pentest, RBAC, network policies)
 - [ ] Ship attack events into Splunk
 - [ ] AWS + Terraform cloud security
 - [ ] CI/CD pipeline (GitHub Actions)

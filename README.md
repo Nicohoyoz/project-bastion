@@ -89,7 +89,7 @@ More diagrams: [architecture](diagrams/architecture.md), [network](diagrams/netw
 - [ ] Splunk alerting (beyond dashboards)
 - [ ] Backup restore test
 
-![Built: network and VLANs, three-source SIEM, Ansible, k3s cluster. Planned: RAG chatbot on k3s, attack and harden, AWS and Terraform, CI/CD and Grafana](diagrams/roadmap.png)
+![Built: network and VLANs, three-source SIEM, Ansible, k3s cluster. Planned: RAG chatbot on k3s, simulated GPU scheduling, attack and harden, AWS and Terraform, CI/CD and Grafana](diagrams/roadmap.png)
 
 [Mermaid source](diagrams/src/roadmap.mmd)
 

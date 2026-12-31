@@ -5,7 +5,7 @@ flowchart LR
     end
     subgraph PLANNED["Planned"]
         direction TB
-        E[RAG chatbot on k3s]:::p --> F[Attack + harden]:::p --> G[AWS + Terraform]:::p --> H[CI/CD + Grafana]:::p
+        E[RAG chatbot on k3s]:::p --> I["GPU scheduling (simulated)"]:::p --> F[Attack + harden]:::p --> G[AWS + Terraform]:::p --> H[CI/CD + Grafana]:::p
     end
     BUILT ==> PLANNED
     classDef p stroke-dasharray:5 5,stroke:#888,fill:#1a1a1a,color:#aaa

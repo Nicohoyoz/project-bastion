@@ -50,6 +50,7 @@ More diagrams: [architecture](diagrams/architecture.md), [network](diagrams/netw
 - **Kubernetes:** building a multi-node k3s cluster from cloned VMs, including per-node
   identity reset and token-based join.
 - **Troubleshooting method:** symptom, scope, logs, one hypothesis, fix, verify, document.
+  See the [troubleshooting log](docs/TROUBLESHOOTING.md) for seven real examples.
 
 ## Limitations
 
@@ -94,7 +95,7 @@ More diagrams: [architecture](diagrams/architecture.md), [network](diagrams/netw
 ## Repo layout
 
 ```
-docs/       Architecture, segmentation, SIEM pipeline, k3s
+docs/       Architecture, segmentation, SIEM pipeline, k3s, troubleshooting log
 diagrams/   Diagrams as images, with Mermaid source in src/
 configs/    Example configs (*.example) with placeholders only
 ```

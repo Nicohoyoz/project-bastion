@@ -9,7 +9,7 @@ flowchart TB
     ADMIN([Remote admin]):::admin
 
     INET -- "inbound traffic denied by default" --> FW
-    ADMIN -- "remote administration via Tailscale" --> FW
+    ADMIN -- "Tailscale VPN - remote administration" --> FW
 
     FW{{"OPNsense Firewall<br/>default-deny - segmented VLANs"}}:::fw
 
@@ -26,13 +26,16 @@ flowchart TB
     end
     subgraph LAB["Lab VLAN - isolated (egress-only)"]
         DC[AD Domain Controller]:::host
-        K1[k3s control-plane]:::host
-        K2[k3s worker]:::host
+        subgraph K3S["k3s cluster"]
+            K1[control-plane]:::host
+            K2[worker]:::host
+        end
     end
     subgraph SVC["Services VLAN - isolated (egress-only)"]
         SIEM[(Splunk SIEM)]:::siem
     end
 
-    FW -. "firewall + IDS logs (syslog)" .-> SIEM
-    DC -. "AD logs - scoped rule: 1 host / 1 port" .-> SIEM
+    FW -. "1 - Firewall logs (syslog)" .-> SIEM
+    FW -. "2 - Suricata IDS alerts" .-> SIEM
+    DC -. "3 - AD logs, scoped rule: 1 host / 1 port" .-> SIEM
 

@@ -2,18 +2,9 @@
 
 Subnets are illustrative and do not match the lab.
 
-```mermaid
-flowchart TB
-    net((Internet)) -->|inbound denied by default| fw
-    admin[Admin device] -. Tailscale .-> fw
-    fw[OPNsense<br/>default deny between zones]
-    fw --- home[Home<br/>10.0.1.0/24]
-    fw --- lab[Lab<br/>10.0.2.0/24]
-    fw --- svc[Services<br/>10.0.3.0/24]
-    fw --- mgmt[Management<br/>10.0.4.0/24]
-    lab --- cp[k3s control plane]
-    lab --- wk[k3s worker]
-```
+![Network diagram: OPNsense between the internet and four zones with illustrative subnets](network.png)
+
+[Mermaid source](src/network.mmd)
 
 ## Who can start a connection to whom
 

@@ -1,0 +1,62 @@
+# configs/ is an allowlist: only *.example files and the README are tracked.
+configs/**
+!configs/**/
+!configs/**/*.example
+!configs/README.md
+
+# Real config files anywhere else
+*.conf
+*.cfg
+*.ini
+config.xml
+inventory*
+!configs/**/inventory*.example
+ssh_config
+known_hosts*
+authorized_keys*
+*.rdp
+*.ovpn
+
+# Terraform state and variables
+*.tfstate*
+*.tfvars
+
+# Backups, disk images, captures, logs
+*.vma*
+*.qcow2
+*.iso
+*.bak
+*.pcap*
+*.evtx
+*.log
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets. Keep this section last so nothing above can re-include them.
+*.key
+*.pem
+*.p12
+*.pfx
+*.ppk
+*.env
+.env*
+*token*
+*kubeconfig*
+.kube/
+k3s.yaml
+*.smbcred*
+.smbcred*
+smbcredentials*
+*credentials*
+*password*
+*passwd*
+*secret*
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*vault_pass*
+splunk.secret

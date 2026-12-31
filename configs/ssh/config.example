@@ -1,0 +1,13 @@
+# Reach hosts in isolated zones through a jump host.
+Host jump
+    HostName <JUMP_HOST>
+    User <ADMIN_USER>
+    IdentityFile <PATH_TO_KEY>
+    IdentitiesOnly yes
+
+Host lab-node
+    HostName <HOST_IP>
+    User <ADMIN_USER>
+    IdentityFile <PATH_TO_KEY>
+    IdentitiesOnly yes
+    ProxyJump jump

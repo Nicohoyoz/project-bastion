@@ -1,0 +1,9 @@
+# Firewall syslog, accepted only from the firewall's address.
+[tcp://<FIREWALL_IP>:<SYSLOG_PORT>]
+index = <FIREWALL_INDEX>
+sourcetype = syslog
+connection_host = ip
+
+# Receiver for the Windows log forwarder.
+[splunktcp://<FORWARDER_PORT>]
+disabled = 0

@@ -1,0 +1,11 @@
+# Linux hosts managed over SSH with key-based auth.
+[linux]
+<LINUX_HOST_1> ansible_host=<HOST_IP>
+<LINUX_HOST_2> ansible_host=<HOST_IP>
+
+[k3s]
+<K3S_CONTROL_PLANE> ansible_host=<HOST_IP>
+<K3S_WORKER> ansible_host=<HOST_IP>
+
+[all:vars]
+ansible_user=<ADMIN_USER>

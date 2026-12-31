@@ -1,0 +1,7 @@
+# Search-time field extractions.
+[syslog]
+# OPNsense filterlog, IPv4. The port fields are optional because ICMP has none.
+EXTRACT-filterlog = filterlog.*?\s(?:[^,\s]*,){4}(?<interface>[^,]+),(?<reason>[^,]+),(?<action>pass|block),(?<direction>in|out),4,(?:[^,]*,){7}(?<protocol>[^,]+),\d+,(?<src_ip>[^,]+),(?<dest_ip>[^,]+)(?:,(?<src_port>\d+),(?<dest_port>\d+))?
+
+# Suricata alert line.
+EXTRACT-suricata = \[\d+:\d+:\d+\]\s(?<signature>.+?)\s\[Classification:\s[^\]]*\]\s\[Priority:\s(?<priority>\d+)\]\s\{(?<ids_protocol>[^}]+)\}\s(?<ids_src>\S+)\s->\s(?<ids_dest>\S+)

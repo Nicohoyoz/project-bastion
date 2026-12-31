@@ -1,0 +1,15 @@
+# Per-node network config, applied after cloning the base image.
+# Each node needs its own address.
+network:
+  version: 2
+  ethernets:
+    <INTERFACE>:
+      dhcp4: false
+      addresses:
+        - <NODE_IP>/24
+      routes:
+        - to: default
+          via: <GATEWAY_IP>
+      nameservers:
+        addresses:
+          - <DNS_IP>

@@ -1,0 +1,5 @@
+# /etc/rancher/k3s/config.yaml on the worker node.
+# The join secret is read from a root-only file and never written here.
+server: https://<K3S_CONTROL_PLANE>:6443
+token-file: <PATH_TO_TOKEN_FILE>
+node-name: <K3S_WORKER>

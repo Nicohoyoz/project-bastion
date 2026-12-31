@@ -1,0 +1,14 @@
+---
+# Read-only report: how long each Linux host has been up.
+- name: Report uptime
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read uptime
+      ansible.builtin.command: uptime -p
+      register: uptime_result
+      changed_when: false
+
+    - name: Show uptime
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ uptime_result.stdout }}"

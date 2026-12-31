@@ -67,15 +67,29 @@ More diagrams: [architecture](diagrams/architecture.md), [network](diagrams/netw
 
 ## Roadmap
 
-None of the following is built yet:
+**Built**
+- [x] Proxmox virtualization
+- [x] OPNsense firewall + 4-VLAN segmentation (default-deny)
+- [x] Tailscale remote access
+- [x] Active Directory domain
+- [x] Splunk SIEM — firewall + AD + Suricata IDS (dashboards)
+- [x] Ansible control node
+- [x] Wake-on-LAN remote boot
+- [x] 2-node k3s cluster
 
-1. RAG chatbot (FastAPI and a local LLM through Ollama) running on the k3s cluster
-2. Offensive testing of that app and cluster: prompt injection, RBAC abuse
-3. Hardening: guardrails, network policies, least-privilege RBAC, secrets management
-4. Application and cluster events shipped into the SIEM
-5. AWS infrastructure as code with Terraform, with cloud logs sent to the SIEM
-6. GitHub Actions pipeline to test, scan, and deploy the app
-7. Prometheus and Grafana for infrastructure metrics
+**Planned**
+- [ ] Deploy RAG chatbot (FastAPI + Ollama) on k3s
+- [ ] Attack + harden it (prompt injection, kube pentest, RBAC, network policies)
+- [ ] Ship attack events into Splunk
+- [ ] AWS + Terraform cloud security
+- [ ] CI/CD pipeline (GitHub Actions)
+- [ ] Prometheus + Grafana monitoring
+- [ ] Splunk alerting (beyond dashboards)
+- [ ] Backup restore test
+
+![Built: network and VLANs, three-source SIEM, Ansible, k3s cluster. Planned: RAG chatbot on k3s, attack and harden, AWS and Terraform, CI/CD and Grafana](diagrams/roadmap.png)
+
+[Mermaid source](diagrams/src/roadmap.mmd)
 
 ## Repo layout
 

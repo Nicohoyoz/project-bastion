@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph BUILT["Built"]
+        direction TB
+        A[Network + VLANs] --> B[SIEM: 3 sources] --> C[Ansible] --> D[k3s cluster]
+    end
+    subgraph PLANNED["Planned"]
+        direction TB
+        E[RAG chatbot on k3s]:::p --> F[Attack + harden]:::p --> G[AWS + Terraform]:::p --> H[CI/CD + Grafana]:::p
+    end
+    BUILT ==> PLANNED
+    classDef p stroke-dasharray:5 5,stroke:#888,fill:#1a1a1a,color:#aaa
